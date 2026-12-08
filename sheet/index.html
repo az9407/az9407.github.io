@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>내 시트</title>
+<meta name="claude:search" content="엑셀처럼 쓰는 개인용 스프레드시트. 수식, 셀 색과 테두리, 여러 시트, 정렬과 필터를 쓰고 엑셀 파일을 열거나 내려받을 수 있습니다. 고치면 바로 저장되어 PC와 폰에서 같은 파일이 열립니다. 격자 화면 위에 파일 이름과 저장 상태 줄이 있는 스프레드시트 앱, 구글 시트와 비슷한 도구입니다.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111'/%3E%3Cpath d='M7 11h18M7 16h18M7 21h18M13 7v18M19 7v18' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<header id="bar">
+  <button id="nameBtn" class="name" title="이름 바꾸기">내 시트</button>
+  <input id="nameIn" class="name-in" hidden maxlength="80" aria-label="파일 이름">
+  <button id="status" class="st" type="button" aria-live="polite">불러오는 중</button>
+  <span class="grow"></span>
+  <button id="bFiles" class="tb">파일</button>
+  <button id="bXlsx" class="tb">엑셀로 저장</button>
+  <button id="bLink" class="tb">서식 연결</button>
+</header>
+<div id="notice" hidden>
+  <span id="noticeText"></span>
+  <span class="grow"></span>
+  <button id="nTheirs" class="tb">그쪽 것 불러오기</button>
+  <button id="nMine" class="tb">여기 것으로 덮어쓰기</button>
+</div>
+<div id="grid"></div>
+<div id="veil"><div class="veil-box"><b>내 시트</b><span id="veilText">불러오는 중</span></div></div>
+
+<div id="pFiles" class="ov" hidden>
+  <div class="card" role="dialog" aria-label="파일">
+    <div class="card-h"><h2>파일</h2><button class="x" data-close>닫기</button></div>
+    <div class="row-btns">
+      <button id="fNew" class="pri">새 파일</button>
+      <button id="fOpen" class="tb">엑셀 파일 열기</button>
+      <button id="fSave" class="tb">엑셀로 저장</button>
+    </div>
+    <p id="fNote" class="note"></p>
+    <ul id="fList" class="list"></ul>
+    <div id="fSyncRow" class="syncrow" hidden>
+      <span id="fSyncText"></span>
+      <button id="fSync" class="tb">기기 맞추기</button>
+    </div>
+  </div>
+</div>
+
+<div id="pLink" class="ov" hidden>
+  <div class="card" role="dialog" aria-label="서식 연결">
+    <div class="card-h"><h2>서식 연결</h2><button class="x" data-close>닫기</button></div>
+    <p class="note">원본 시트에서 바꾼 색, 글꼴, 테두리, 표시 형식이 대상 시트에 바로 똑같이 들어갑니다. 값은 옮기지 않습니다.</p>
+    <ul id="lList" class="list"></ul>
+    <div class="form">
+      <label>원본 <select id="lSrc"></select></label>
+      <label>대상 <select id="lDst"></select></label>
+      <div class="checks">
+        <label><input type="checkbox" id="lCols" checked> 열 너비</label>
+        <label><input type="checkbox" id="lRows"> 행 높이</label>
+        <label><input type="checkbox" id="lMerges" checked> 셀 병합</label>
+      </div>
+      <button id="lAdd" class="pri">연결하고 지금 맞추기</button>
+      <p id="lMsg" class="note" role="status"></p>
+    </div>
+  </div>
+</div>
+
+<div id="pSync" class="ov" hidden>
+  <div class="card" role="dialog" aria-label="기기 맞추기">
+    <div class="card-h"><h2>기기 맞추기</h2><button class="x" data-close>닫기</button></div>
+    <p class="note">내 GitHub 비공개 저장소에 파일을 두어 PC와 폰이 같은 파일을 보게 합니다. 열쇠는 이 기기 안에만 저장되고 GitHub 말고는 어디에도 보내지 않습니다.</p>
+    <p id="sState" class="note"></p>
+    <form id="sForm" class="form" autocomplete="off">
+      <label>저장소 <input id="sRepo" type="text" inputmode="url" spellcheck="false" autocapitalize="off" placeholder="아이디/my-sheet-data"></label>
+      <label>열쇠 <input id="sKey" type="password" spellcheck="false" autocapitalize="off" placeholder="github_pat_ 로 시작하는 글자"></label>
+      <div class="row-btns">
+        <button id="sGo" class="pri" type="submit">연결</button>
+        <button id="sOff" class="tb danger" type="button" hidden>연결 끊기</button>
+      </div>
+      <p id="sMsg" class="note" role="status"></p>
+    </form>
+  </div>
+</div>
+
+<div id="toast" role="status" hidden></div>
+<input type="file" id="fileIn" accept=".xlsx,.xlsm,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv,text/comma-separated-values" hidden>
+<script type="module" src="assets/app.js"></script>
+</body>
+</html>
