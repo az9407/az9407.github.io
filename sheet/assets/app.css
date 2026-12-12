@@ -13204,3 +13204,23 @@ button:disabled{opacity:.45;cursor:default}
   #bar .tb{padding:0 8px;font-size:13px}
   #bXlsx{display:none}
 }
+
+/* Excel-style title bar: green band, file button first, then the file name and save state */
+:root{--xl:#217346;--xl2:#185c37}
+#bar{background:var(--xl);border-bottom:0;color:#fff;gap:10px}
+#bar .name{color:#fff;font-weight:700;font-size:15px}
+#bar .name:hover{background:rgba(255,255,255,.14)}
+#bar .name-in{color:#111;background:#fff;border:2px solid #fff}
+#bar .st{color:rgba(255,255,255,.85)}
+#bar .st[data-k=err],#bar .st[data-k=conflict]{color:#fff;background:#c42b1c;border-radius:3px;padding:3px 8px;font-weight:700}
+#bar .tb{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.55);height:30px}
+#bar .tb:hover{background:rgba(255,255,255,.16)}
+#bar .tb.file{background:var(--xl2);border-color:var(--xl2);font-weight:700;padding:0 16px}
+#bar .tb.file:hover{background:#0f4a2a}
+#bar .tb:focus-visible,#bar .name:focus-visible,#bar .st:focus-visible{outline:2px solid #fff;outline-offset:1px}
+.pri{background:var(--xl);color:#fff;border:1px solid var(--xl)}
+
+/* 맑은 고딕 is Excel's default face. Where a device does not have it (phones, Macs) the same name
+   falls back to that device's own Korean sans instead of a serif. */
+@font-face{font-family:"맑은 고딕";font-weight:400;src:local("Malgun Gothic"),local("MalgunGothic"),local("Apple SD Gothic Neo"),local("Noto Sans CJK KR"),local("Noto Sans KR"),local("NanumGothic"),local("Roboto"),local("Arial")}
+@font-face{font-family:"맑은 고딕";font-weight:700;src:local("Malgun Gothic Bold"),local("MalgunGothicBold"),local("Apple SD Gothic Neo Bold"),local("Noto Sans CJK KR Bold"),local("Noto Sans KR Bold"),local("NanumGothic Bold"),local("Roboto Bold"),local("Arial Bold")}
